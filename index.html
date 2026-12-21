@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصميم جناح مهرجان الكتاب الخارجي — 54 م² | Ahmed Karaly</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+        :root {
+            /* لوحة الألوان: تدرج من الأحمر الفاتح المائل للهدوء إلى الرمادي المعماري */
+            --red-soft: #d96b6e;
+            --red-main: #c24e52;
+            --red-deep: #9c3d41;
+            --gray-light: #9aa0a6;
+            --gray-mid: #6e747c;
+            --gray-dark: #484d54;
+            --accent: #f3b1b3;
+            --accent-strong: #e35d61;
+
+            --white: #ffffff;
+            --text-soft: rgba(255, 255, 255, 0.82);
+            --text-muted: rgba(255, 255, 255, 0.62);
+            --glass-bg: rgba(28, 30, 34, 0.42);
+            --glass-bg-strong: rgba(24, 26, 30, 0.68);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-hover: rgba(255, 255, 255, 0.16);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.34);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.24);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+            --topbar-h: 72px;
+            --bottombar-h: 112px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--white);
+            background: linear-gradient(
+                135deg,
+                #d86f72 0%,
+                #c15c60 22%,
+                #928085 50%,
+                #6d7279 76%,
+                #4c5158 100%
+            );
+            background-size: 180% 180%;
+            animation: gradientFlow 18s ease infinite;
+        }
+
+        /* إضاءة معمارية ناعمة فوق التدرج */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 82% 18%, rgba(255, 215, 215, 0.16), transparent 46%),
+                radial-gradient(circle at 15% 85%, rgba(200, 206, 214, 0.14), transparent 50%);
+            z-index: 0;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 45%; }
+            50% { background-position: 100% 55%; }
+        }
+
+        /* شريط التقدم العلوي */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.16);
+            z-index: 120;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--white));
+            transition: width 0.55s var(--ease-smooth);
+            box-shadow: 0 0 12px rgba(243, 177, 179, 0.65);
+        }
+
+        /* الشريط العلوي */
+        .topbar {
+            position: fixed;
+            top: 10px;
+            right: 16px;
+            left: 16px;
+            height: 54px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 10px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 0 4px;
+            min-width: 0;
+            flex-shrink: 0;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f6a6a8, #c24e52);
+            box-shadow: 0 0 12px rgba(246, 166, 168, 0.7);
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        .brand-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* تبويبات الأقسام */
+        .section-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 2px;
+            max-width: 100%;
+        }
+
+        .section-tabs::-webkit-scrollbar { display: none; }
+
+        .section-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-soft);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+        }
+
+        .section-tab:hover {
+            background: var(--glass-hover);
+            color: var(--white);
+        }
+
+        .section-tab.active {
+            background: rgba(255, 255, 255, 0.94);
+            color: #4b2a2d;
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+
+        .tab-count {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--white);
+        }
+
+        .section-tab.active .tab-count {
+            background: rgba(194, 78, 82, 0.16);
+            color: #9c3d41;
+        }
+
+        /* أدوات الشريط العلوي */
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 36px;
+            min-width: 36px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.25s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+        }
+
+        .icon-btn.square {
+            padding: 0;
+            width: 36px;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn.active {
+            background: rgba(217, 107, 110, 0.85);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .icon-btn svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* مساحة العرض الرئيسية */
+        .stage {
+            position: relative;
+            z-index: 1;
+            width: 100vw;
+            height: 100vh;
+            padding: 76px 78px 118px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* شارة القسم والعنوان فوق الشريحة */
+        .slide-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-height: 30px;
+            z-index: 5;
+        }
+
+        .group-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(194, 78, 82, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            transition: background 0.35s var(--ease-smooth);
+        }
+
+        .group-badge.gray-tone {
+            background: rgba(72, 77, 84, 0.82);
+        }
+
+        .slide-caption {
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        /* حاوية الشرائح */
+        .slides-viewport {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.985) translateY(6px);
+            transition:
+                opacity 0.55s var(--ease-smooth),
+                transform 0.55s var(--ease-smooth),
+                visibility 0.55s;
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .slide-frame {
+            position: relative;
+            max-width: min(100%, 1260px);
+            max-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            padding: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            cursor: zoom-in;
+            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+        }
+
+        .slide-frame:hover {
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .slide img {
+            display: block;
+            max-width: min(calc(100vw - 176px), 1240px);
+            max-height: calc(100vh - 250px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 13px;
+            background: #f2f2f2;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* أسهم التنقل الجانبية */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 60;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            transition: background 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth), opacity 0.25s;
+        }
+
+        .nav-arrow.prev { right: 18px; }
+        .nav-arrow.next { left: 18px; }
+
+        .nav-arrow:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-50%) scale(1.07);
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-arrow svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* شريط النقاط المقسّم حسب المجموعات */
+        .timeline-bar {
+            position: fixed;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 90vw;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(24, 26, 30, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .timeline-bar::-webkit-scrollbar { display: none; }
+
+        .dot-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot-divider {
+            width: 1px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.28);
+            margin: 0 3px;
+            flex-shrink: 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.38);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: width 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth), transform 0.25s;
+        }
+
+        .dot:hover {
+            background: rgba(255, 255, 255, 0.72);
+            transform: scale(1.25);
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 999px;
+            background: var(--white);
+            box-shadow: 0 0 10px rgba(243, 177, 179, 0.85);
+        }
+
+        /* شريط التحكم السفلي */
+        .bottom-controls {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.25s var(--ease-smooth), transform 0.2s, opacity 0.25s;
+        }
+
+        .ctrl-btn.primary {
+            background: var(--white);
+            color: #4b2a2d;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .ctrl-btn.secondary {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .ctrl-btn.secondary:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .ctrl-btn svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
+        .counter-pill {
+            min-width: 72px;
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 0.5px;
+            user-select: none;
+        }
+
+        .counter-pill .sep {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin: 0 3px;
+        }
+
+        /* نافذة فهرس الصور / معاينة الشبكة */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(24, 26, 30, 0.86);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s var(--ease-smooth), visibility 0.35s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            flex-shrink: 0;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px 40px;
+        }
+
+        .grid-section {
+            margin-bottom: 34px;
+        }
+
+        .grid-section-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .grid-section-accent {
+            width: 6px;
+            height: 24px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--red-soft), var(--gray-light));
+        }
+
+        .grid-section-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+        }
+
+        .grid-section-count {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-soft);
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .thumb-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            transition: transform 0.25s var(--ease-smooth), border-color 0.25s, box-shadow 0.25s;
+            text-align: right;
+            font-family: inherit;
+            color: var(--white);
+            padding: 0;
+        }
+
+        .thumb-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .thumb-card.active {
+            border-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(217, 107, 110, 0.65);
+        }
+
+        .thumb-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #2b2e33;
+            overflow: hidden;
+        }
+
+        .thumb-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s var(--ease-smooth);
+        }
+
+        .thumb-card:hover .thumb-media img {
+            transform: scale(1.04);
+        }
+
+        .thumb-num {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(20, 22, 26, 0.72);
+            backdrop-filter: blur(8px);
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .thumb-label {
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-soft);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* عارض التكبير (Lightbox Zoom) */
+        .zoom-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            background: rgba(15, 16, 19, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s var(--ease-smooth), visibility 0.3s;
+            cursor: zoom-out;
+        }
+
+        .zoom-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .zoom-overlay img {
+            max-width: 96vw;
+            max-height: 92vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+        }
+
+        .zoom-close {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 260;
+        }
+
+        /* شاشة التحميل */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: linear-gradient(135deg, #c95e61 0%, #6d7279 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: opacity 0.45s var(--ease-smooth), visibility 0.45s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-spinner {
+            width: 46px;
+            height: 46px;
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* استجابة الشاشات المتوسطة والصغيرة */
+        @media (max-width: 1024px) {
+            .brand-sub { display: none; }
+            .icon-btn span.btn-label { display: none; }
+            .icon-btn { padding: 0; width: 36px; }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                top: 8px;
+                right: 10px;
+                left: 10px;
+                height: 50px;
+                padding: 4px 8px;
+            }
+            .brand { display: none; }
+            .section-tab {
+                padding: 6px 11px;
+                font-size: 0.78rem;
+            }
+            .stage {
+                padding: 66px 12px 118px;
+            }
+            .slide img {
+                max-width: calc(100vw - 36px);
+                max-height: calc(100vh - 236px);
+            }
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+                top: auto;
+                bottom: 120px;
+                transform: none;
+                opacity: 0.85;
+            }
+            .nav-arrow:hover:not(:disabled) { transform: scale(1.05); }
+            .nav-arrow.prev { right: 14px; }
+            .nav-arrow.next { left: 14px; }
+            .timeline-bar { bottom: 68px; padding: 5px 10px; }
+            .ctrl-btn { padding: 8px 14px; font-size: 0.84rem; }
+            .ctrl-btn span.label { display: none; }
+            .thumb-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            .modal-header, .modal-body { padding-left: 16px; padding-right: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <p class="loader-text">جاري تجهيز العرض التقديمي...</p>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <div class="brand-text">
+                <span class="brand-title">جناح مهرجان الكتاب</span>
+                <span class="brand-sub">تصميم خارجي 54 م² (9 × 6 م)</span>
+            </div>
+        </div>
+
+        <nav class="section-tabs" id="sectionTabs" aria-label="أقسام العرض"></nav>
+
+        <div class="topbar-actions">
+            <button class="icon-btn" id="btnGrid" title="فهرس الصور (G)" aria-label="فهرس الصور">
+                <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/></svg>
+                <span class="btn-label">فهرس الصور</span>
+            </button>
+            <button class="icon-btn square" id="btnAutoplay" title="تشغيل تلقائي (Space)" aria-label="تشغيل تلقائي">
+                <svg id="autoplayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="icon-btn square" id="btnFullscreen" title="ملء الشاشة (F)" aria-label="ملء الشاشة">
+                <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- مساحة العرض -->
+    <main class="stage">
+        <div class="slide-meta">
+            <span class="group-badge" id="groupBadge">المقدمة</span>
+            <span class="slide-caption" id="slideCaption">غلاف المشروع</span>
+        </div>
+
+        <div class="slides-viewport" id="slidesViewport"></div>
+    </main>
+
+    <!-- أسهم التنقل الجانبية -->
+    <button class="nav-arrow prev" id="navPrev" aria-label="الشريحة السابقة" title="السابق (→)">
+        <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+    </button>
+    <button class="nav-arrow next" id="navNext" aria-label="الشريحة التالية" title="التالي (←)">
+        <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+    </button>
+
+    <!-- شريط النقاط المقسّم -->
+    <div class="timeline-bar" id="timelineBar" aria-label="شريط التنقل السريع"></div>
+
+    <!-- شريط التحكم السفلي -->
+    <div class="bottom-controls">
+        <button class="ctrl-btn secondary" id="btnPrev">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span class="label">السابق</span>
+        </button>
+
+        <div class="counter-pill">
+            <span id="currentNum">1</span>
+            <span class="sep">/</span>
+            <span id="totalNum">22</span>
+        </div>
+
+        <button class="ctrl-btn primary" id="btnNext">
+            <span class="label">التالي</span>
+            <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+        </button>
+    </div>
+
+    <!-- نافذة فهرس الصور -->
+    <div class="modal-overlay" id="gridModal" aria-hidden="true">
+        <div class="modal-header">
+            <div>
+                <h2 class="modal-title">فهرس صفحات العرض</h2>
+                <p class="modal-subtitle">اختر أي صورة أو شريحة للانتقال إليها مباشرة</p>
+            </div>
+            <button class="icon-btn" id="btnCloseGrid" aria-label="إغلاق الفهرس">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                <span>إغلاق</span>
+            </button>
+        </div>
+        <div class="modal-body" id="gridBody"></div>
+    </div>
+
+    <!-- عارض التكبير -->
+    <div class="zoom-overlay" id="zoomOverlay" aria-hidden="true">
+        <button class="icon-btn square zoom-close" id="btnCloseZoom" aria-label="إغلاق التكبير">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <img id="zoomImg" src="" alt="">
+    </div>
+
+    <script>
+        const SECTIONS = [
+            {
+                id: 'intro',
+                title: 'المقدمة',
+                badge: 'المقدمة وفكرة التصميم',
+                tone: 'red',
+                slides: [
+                    { src: '5522.jpg', title: 'غلاف المشروع (54 م²)' },
+                    { src: '01.jpg', title: 'فكرة التصميم (Design Concept)' }
+                ]
+            },
+            {
+                id: 'design-proposal',
+                title: 'مقترح التصميم',
+                badge: 'المجموعة الأولى • مقترح التصميم',
+                tone: 'red',
+                slides: [
+                    { src: 'مقترح التصميم/02.jpg', title: 'منظور خارجي جانبي' },
+                    { src: 'مقترح التصميم/03.jpg', title: 'الواجهة الأمامية' },
+                    { src: 'مقترح التصميم/04.jpg', title: 'الواجهة الخلفية' },
+                    { src: 'مقترح التصميم/05.jpg', title: 'منظور زاوية أمامية (1)' },
+                    { src: 'مقترح التصميم/06.jpeg', title: 'منظور زاوية أمامية (2)' },
+                    { src: 'مقترح التصميم/07.jpeg', title: 'منظور داخلي للجناح' }
+                ]
+            },
+            {
+                id: 'realistic-proposals',
+                title: 'مقترحات بمنظور واقعي',
+                badge: 'المجموعة الثانية • مقترحات بمنظور واقعي',
+                tone: 'red',
+                slides: [
+                    { src: 'مقترحات بمنظور واقعي/09.jpg', title: 'منظور خارجي نهاري' },
+                    { src: 'مقترحات بمنظور واقعي/010.jpg', title: 'الواجهة الأمامية — نهاراً' },
+                    { src: 'مقترحات بمنظور واقعي/011.jpg', title: 'منظور زاوية — نهاراً' },
+                    { src: 'مقترحات بمنظور واقعي/012.jpg', title: 'الواجهة الأمامية — الغروب' },
+                    { src: 'مقترحات بمنظور واقعي/013.jpg', title: 'منظور زاوية — الغروب' },
+                    { src: 'مقترحات بمنظور واقعي/014.jpg', title: 'الواجهة الخلفية — نهاراً' },
+                    { src: 'مقترحات بمنظور واقعي/015.jpg', title: 'الواجهة الأمامية — ليلاً' },
+                    { src: 'مقترحات بمنظور واقعي/016.jpg', title: 'منظور زاوية — ليلاً' },
+                    { src: 'مقترحات بمنظور واقعي/017.jpg', title: 'منظور علوي واقعي' },
+                    { src: 'مقترحات بمنظور واقعي/018.jpeg', title: 'منظور داخلي واقعي' }
+                ]
+            },
+            {
+                id: 'details',
+                title: 'المخطط والخامات',
+                badge: 'التفاصيل الفنية والخامات والختام',
+                tone: 'gray',
+                slides: [
+                    { src: '019.jpg', title: 'مخطط توزيع عناصر الجناح' },
+                    { src: '020.jpg', title: 'الخامات والتشطيب (1)' },
+                    { src: '021.jpg', title: 'الخامات والتشطيب (2)' },
+                    { src: '022.jpg', title: 'شكراً لكم — Thank You' }
+                ]
+            }
+        ];
+
+        // تسطيح قائمة الشرائح مع الاحتفاظ ببيانات المجموعة
+        const ALL_SLIDES = [];
+        SECTIONS.forEach((section) => {
+            section.startIndex = ALL_SLIDES.length;
+            section.slides.forEach((slide, localIdx) => {
+                ALL_SLIDES.push({
+                    ...slide,
+                    globalIndex: ALL_SLIDES.length,
+                    sectionId: section.id,
+                    sectionTitle: section.title,
+                    sectionBadge: section.badge,
+                    sectionTone: section.tone,
+                    localIndex: localIdx + 1,
+                    sectionTotal: section.slides.length
+                });
+            });
+        });
+
+        let currentIndex = 0;
+        let autoplayTimer = null;
+        const totalSlides = ALL_SLIDES.length;
+
+        const slidesViewport = document.getElementById('slidesViewport');
+        const sectionTabs = document.getElementById('sectionTabs');
+        const timelineBar = document.getElementById('timelineBar');
+        const gridBody = document.getElementById('gridBody');
+        const gridModal = document.getElementById('gridModal');
+        const zoomOverlay = document.getElementById('zoomOverlay');
+        const zoomImg = document.getElementById('zoomImg');
+
+        const progressFill = document.getElementById('progressFill');
+        const groupBadge = document.getElementById('groupBadge');
+        const slideCaption = document.getElementById('slideCaption');
+        const currentNum = document.getElementById('currentNum');
+        const totalNum = document.getElementById('totalNum');
+        const loader = document.getElementById('loader');
+
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const navPrev = document.getElementById('navPrev');
+        const navNext = document.getElementById('navNext');
+        const btnGrid = document.getElementById('btnGrid');
+        const btnCloseGrid = document.getElementById('btnCloseGrid');
+        const btnAutoplay = document.getElementById('btnAutoplay');
+        const autoplayIcon = document.getElementById('autoplayIcon');
+        const btnFullscreen = document.getElementById('btnFullscreen');
+        const btnCloseZoom = document.getElementById('btnCloseZoom');
+
+        totalNum.textContent = totalSlides;
+
+        // بناء تبويبات الأقسام
+        SECTIONS.forEach((section) => {
+            const btn = document.createElement('button');
+            btn.className = 'section-tab';
+            btn.dataset.sectionId = section.id;
+            btn.innerHTML = `${section.title}<span class="tab-count">${section.slides.length}</span>`;
+            btn.addEventListener('click', () => {
+                stopAutoplay();
+                goToSlide(section.startIndex);
+            });
+            sectionTabs.appendChild(btn);
+        });
+
+        // بناء الشرائح
+        const slideEls = ALL_SLIDES.map((item, idx) => {
+            const slide = document.createElement('div');
+            slide.className = 'slide' + (idx === 0 ? ' active' : '');
+
+            const frame = document.createElement('div');
+            frame.className = 'slide-frame';
+            frame.title = 'اضغط للتكبير';
+
+            const img = document.createElement('img');
+            img.alt = `${item.sectionTitle} — ${item.title}`;
+            img.decoding = 'async';
+            if (idx < 3) {
+                img.src = item.src;
+            } else {
+                img.dataset.src = item.src;
+            }
+
+            frame.addEventListener('click', () => openZoom(item.src, img.alt));
+            frame.appendChild(img);
+            slide.appendChild(frame);
+            slidesViewport.appendChild(slide);
+            return slide;
+        });
+
+        // بناء شريط النقاط المقسم بالمجموعات
+        const dotEls = [];
+        SECTIONS.forEach((section, sIdx) => {
+            if (sIdx > 0) {
+                const divider = document.createElement('span');
+                divider.className = 'dot-divider';
+                timelineBar.appendChild(divider);
+            }
+            const group = document.createElement('div');
+            group.className = 'dot-group';
+            section.slides.forEach((slide, lIdx) => {
+                const gIdx = section.startIndex + lIdx;
+                const dot = document.createElement('button');
+                dot.className = 'dot';
+                dot.title = `${section.title} — ${slide.title}`;
+                dot.setAttribute('aria-label', `${gIdx + 1}: ${slide.title}`);
+                dot.addEventListener('click', () => {
+                    stopAutoplay();
+                    goToSlide(gIdx);
+                });
+                group.appendChild(dot);
+                dotEls[gIdx] = dot;
+            });
+            timelineBar.appendChild(group);
+        });
+
+        // بناء فهرس الصور (الشبكة)
+        const thumbCards = [];
+        SECTIONS.forEach((section) => {
+            const sectionEl = document.createElement('section');
+            sectionEl.className = 'grid-section';
+            const countLabel = section.slides.length === 1
+                ? 'شريحة واحدة'
+                : section.slides.length === 2
+                    ? 'شريحتان'
+                    : `${section.slides.length} شرائح`;
+            sectionEl.innerHTML = `
+                <div class="grid-section-head">
+                    <span class="grid-section-accent"></span>
+                    <h3 class="grid-section-title">${section.badge}</h3>
+                    <span class="grid-section-count">${countLabel}</span>
+                </div>
+            `;
+
+            const grid = document.createElement('div');
+            grid.className = 'thumb-grid';
+
+            section.slides.forEach((slide, lIdx) => {
+                const gIdx = section.startIndex + lIdx;
+                const card = document.createElement('button');
+                card.className = 'thumb-card';
+                card.innerHTML = `
+                    <div class="thumb-media">
+                        <img src="${slide.src}" alt="${slide.title}" loading="lazy" decoding="async">
+                        <span class="thumb-num">${gIdx + 1}</span>
+                    </div>
+                    <div class="thumb-label">${slide.title}</div>
+                `;
+                card.addEventListener('click', () => {
+                    stopAutoplay();
+                    goToSlide(gIdx);
+                    closeGrid();
+                });
+                grid.appendChild(card);
+                thumbCards[gIdx] = card;
+            });
+
+            sectionEl.appendChild(grid);
+            gridBody.appendChild(sectionEl);
+        });
+
+        function ensureSlideLoaded(index) {
+            if (index < 0 || index >= totalSlides) return;
+            const img = slideEls[index].querySelector('img');
+            if (img && !img.src && img.dataset.src) {
+                img.src = img.dataset.src;
+            }
+        }
+
+        function preloadNeighbors(index) {
+            for (let offset = -1; offset <= 2; offset++) {
+                ensureSlideLoaded(index + offset);
+            }
+        }
+
+        function updateUI() {
+            const item = ALL_SLIDES[currentIndex];
+            const percent = ((currentIndex + 1) / totalSlides) * 100;
+
+            progressFill.style.width = `${percent}%`;
+            currentNum.textContent = currentIndex + 1;
+
+            groupBadge.textContent = item.sectionBadge;
+            groupBadge.classList.toggle('gray-tone', item.sectionTone === 'gray');
+            slideCaption.textContent = item.title;
+
+            sectionTabs.querySelectorAll('.section-tab').forEach((tab) => {
+                tab.classList.toggle('active', tab.dataset.sectionId === item.sectionId);
+            });
+
+            dotEls.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+            if (dotEls[currentIndex]) {
+                dotEls[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            thumbCards.forEach((card, i) => {
+                card.classList.toggle('active', i === currentIndex);
+            });
+
+            btnPrev.disabled = currentIndex === 0;
+            navPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex === totalSlides - 1;
+            navNext.disabled = currentIndex === totalSlides - 1;
+
+            preloadNeighbors(currentIndex);
+        }
+
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides || index === currentIndex) return;
+            ensureSlideLoaded(index);
+            slideEls[currentIndex].classList.remove('active');
+            currentIndex = index;
+            slideEls[currentIndex].classList.add('active');
+            updateUI();
+        }
+
+        function stepSlide(delta) {
+            goToSlide(currentIndex + delta);
+        }
+
+        // التشغيل التلقائي
+        function toggleAutoplay() {
+            if (autoplayTimer) {
+                stopAutoplay();
+            } else {
+                btnAutoplay.classList.add('active');
+                autoplayIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                autoplayTimer = setInterval(() => {
+                    if (currentIndex < totalSlides - 1) {
+                        goToSlide(currentIndex + 1);
+                    } else {
+                        goToSlide(0);
+                    }
+                }, 4500);
+            }
+        }
+
+        function stopAutoplay() {
+            if (!autoplayTimer) return;
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+            btnAutoplay.classList.remove('active');
+            autoplayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        }
+
+        // فهرس الصور
+        function openGrid() {
+            gridModal.classList.add('open');
+            gridModal.setAttribute('aria-hidden', 'false');
+            if (thumbCards[currentIndex]) {
+                setTimeout(() => {
+                    thumbCards[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 120);
+            }
+        }
+
+        function closeGrid() {
+            gridModal.classList.remove('open');
+            gridModal.setAttribute('aria-hidden', 'true');
+        }
+
+        // التكبير
+        function openZoom(src, alt) {
+            zoomImg.src = src;
+            zoomImg.alt = alt;
+            zoomOverlay.classList.add('open');
+            zoomOverlay.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeZoom() {
+            zoomOverlay.classList.remove('open');
+            zoomOverlay.setAttribute('aria-hidden', 'true');
+        }
+
+        // ملء الشاشة
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.().catch(() => {});
+            } else {
+                document.exitFullscreen?.().catch(() => {});
+            }
+        }
+
+        // ربط الأحداث
+        btnPrev.addEventListener('click', () => { stopAutoplay(); stepSlide(-1); });
+        navPrev.addEventListener('click', () => { stopAutoplay(); stepSlide(-1); });
+        btnNext.addEventListener('click', () => { stopAutoplay(); stepSlide(1); });
+        navNext.addEventListener('click', () => { stopAutoplay(); stepSlide(1); });
+
+        btnGrid.addEventListener('click', () => {
+            gridModal.classList.contains('open') ? closeGrid() : openGrid();
+        });
+        btnCloseGrid.addEventListener('click', closeGrid);
+        gridModal.addEventListener('click', (e) => {
+            if (e.target === gridModal) closeGrid();
+        });
+
+        btnCloseZoom.addEventListener('click', closeZoom);
+        zoomOverlay.addEventListener('click', (e) => {
+            if (e.target === zoomOverlay || e.target === zoomImg) closeZoom();
+        });
+
+        btnAutoplay.addEventListener('click', toggleAutoplay);
+        btnFullscreen.addEventListener('click', toggleFullscreen);
+
+        // اختصارات لوحة المفاتيح (متوافقة مع اتجاه RTL)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (zoomOverlay.classList.contains('open')) closeZoom();
+                else if (gridModal.classList.contains('open')) closeGrid();
+                return;
+            }
+            if (gridModal.classList.contains('open') || zoomOverlay.classList.contains('open')) return;
+
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                stopAutoplay();
+                stepSlide(-1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                stopAutoplay();
+                stepSlide(1);
+            } else if (e.key === 'Home') {
+                stopAutoplay();
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                stopAutoplay();
+                goToSlide(totalSlides - 1);
+            } else if (e.key === 'g' || e.key === 'G') {
+                openGrid();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoplay();
+            }
+        });
+
+        // دعم السحب باللمس على الجوال
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        slidesViewport.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        slidesViewport.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 48) {
+                stopAutoplay();
+                if (dx < 0) stepSlide(1);
+                else stepSlide(-1);
+            }
+        }, { passive: true });
+
+        // إخفاء شاشة التحميل بمجرد جاهزية أول شريحة
+        const firstImg = slideEls[0].querySelector('img');
+        function hideLoader() {
+            loader.classList.add('hidden');
+        }
+        if (firstImg.complete) {
+            hideLoader();
+        } else {
+            firstImg.addEventListener('load', hideLoader, { once: true });
+            firstImg.addEventListener('error', hideLoader, { once: true });
+            setTimeout(hideLoader, 2500);
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
