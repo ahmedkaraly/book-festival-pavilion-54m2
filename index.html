@@ -168,14 +168,14 @@
         .section-tab {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 14px;
+            gap: 5px;
+            padding: 6px 11px;
             border: 1px solid transparent;
             border-radius: 999px;
             background: transparent;
             color: var(--text-soft);
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
@@ -912,7 +912,7 @@
         <div class="counter-pill">
             <span id="currentNum">1</span>
             <span class="sep">/</span>
-            <span id="totalNum">22</span>
+            <span id="totalNum">26</span>
         </div>
 
         <button class="ctrl-btn primary" id="btnNext">
@@ -952,8 +952,8 @@
                 badge: 'المقدمة وفكرة التصميم',
                 tone: 'red',
                 slides: [
-                    { src: '5522.jpg', title: 'غلاف المشروع (54 م²)' },
-                    { src: '01.jpg', title: 'فكرة التصميم (Design Concept)' }
+                    { src: '5522.jpg?v=2', title: 'غلاف المشروع (54 م²)' },
+                    { src: '01.jpg?v=2', title: 'فكرة التصميم (Design Concept)' }
                 ]
             },
             {
@@ -989,15 +989,27 @@
                 ]
             },
             {
+                id: 'indoor-proposal',
+                title: 'مقترح التصميم بموقع داخلي',
+                badge: 'المجموعة الثالثة • مقترح التصميم بموقع داخلي',
+                tone: 'red',
+                slides: [
+                    { src: 'مقترح التصميم بموقع داخلي/019.jpeg', title: 'منظور زاوية داخل القاعة' },
+                    { src: 'مقترح التصميم بموقع داخلي/020.jpeg', title: 'منظور جانبي داخل القاعة' },
+                    { src: 'مقترح التصميم بموقع داخلي/021.jpeg', title: 'الواجهة الأمامية داخل القاعة' },
+                    { src: 'مقترح التصميم بموقع داخلي/022.jpeg', title: 'الواجهة الخلفية داخل القاعة' }
+                ]
+            },
+            {
                 id: 'details',
                 title: 'المخطط والخامات',
                 badge: 'التفاصيل الفنية والخامات والختام',
                 tone: 'gray',
                 slides: [
                     { src: '019.jpg', title: 'مخطط توزيع عناصر الجناح' },
-                    { src: '020.jpg', title: 'الخامات والتشطيب (1)' },
-                    { src: '021.jpg', title: 'الخامات والتشطيب (2)' },
-                    { src: '022.jpg', title: 'شكراً لكم — Thank You' }
+                    { src: '020.jpg?v=2', title: 'الخامات والتشطيب' },
+                    { src: '021.jpg?v=2', title: 'تجهيزات وتشطيبات الجناح' },
+                    { src: '022.jpg?v=2', title: 'شكراً لكم — Thank You' }
                 ]
             }
         ];
